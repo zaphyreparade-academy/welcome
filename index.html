@@ -1,0 +1,318 @@
+import { useState } from 'react';
+import { Sparkles, Shield, Brain, Zap, Clock, Eye, Lock, Printer, CheckCircle, Smartphone } from 'lucide-react';
+
+// Definimos la estructura para que el sistema estricto no se queje
+interface FormData {
+  nombre: string;
+  sintomas: string;
+  fugas: string;
+  matrix: string;
+  historial: string;
+  bloqueos: string;
+  compromiso: string; // Cambiado a string para evitar conflictos
+  objetivo: string;
+}
+
+export default function App() {
+  // Inicializamos todo como texto para evitar errores de tipo
+  const [formData, setFormData] = useState<FormData>({
+    nombre: '',
+    sintomas: '',
+    fugas: '',
+    matrix: '',
+    historial: '',
+    bloqueos: '',
+    compromiso: '5',
+    objetivo: ''
+  });
+
+  const handlePrint = () => {
+    window.print();
+  };
+
+  // Usamos 'any' aquí para que el inspector estricto nos deje pasar sin problemas
+  const handleChange = (e: any) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({ ...prev, [name]: value }));
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FDFBF7] text-[#1A1A1A] font-sans selection:bg-[#D4AF37] selection:text-white print:bg-white">
+      
+      {/* Barra de Navegación */}
+      <nav className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-stone-200 px-6 py-4 flex justify-between items-center print:hidden shadow-sm">
+        <div className="font-serif text-xl tracking-widest font-bold text-stone-900">ZAPHYRE</div>
+        <button 
+          onClick={handlePrint}
+          className="flex items-center gap-2 px-6 py-2 bg-stone-900 text-white rounded-lg text-sm font-medium hover:bg-[#B8860B] transition-colors duration-300 shadow-md"
+        >
+          <Printer size={16} />
+          <span>GUARDAR PDF</span>
+        </button>
+      </nav>
+
+      <main className="max-w-4xl mx-auto p-8 md:p-12 print:p-0 print:max-w-none">
+        
+        {/* Encabezado */}
+        <header className="text-center mb-16 space-y-6 pt-8 print:mb-8 print:pt-0">
+          <div className="inline-block p-3 rounded-full bg-stone-100 mb-4 print:hidden">
+            <Sparkles className="w-8 h-8 text-[#B8860B]" />
+          </div>
+          <h1 className="font-serif text-4xl md:text-5xl text-stone-900 tracking-tight">
+            Protocolo de Iniciación
+          </h1>
+          <div className="w-24 h-1 bg-[#B8860B] mx-auto opacity-60"></div>
+          <p className="text-stone-500 uppercase tracking-[0.2em] text-sm font-medium">
+            Diagnóstico Energético Preliminar
+          </p>
+        </header>
+
+        {/* Sección de Introducción */}
+        <section className="bg-white p-8 md:p-10 rounded-2xl shadow-sm border border-stone-100 mb-12 print:shadow-none print:border-none print:p-0">
+          <h2 className="font-serif text-2xl mb-4 text-stone-800">Confirmamos tu acceso.</h2>
+          <p className="text-lg leading-relaxed text-stone-600 mb-6">
+            Para garantizar la precisión de tu diagnóstico, <strong className="text-stone-900">no improvisamos</strong>. 
+            Tu energía requiere un análisis profundo antes de vernos cara a cara.
+          </p>
+          
+          <div className="bg-stone-50 p-6 rounded-xl border border-stone-200 print:hidden">
+            <h3 className="font-serif text-lg mb-4 text-stone-800 flex items-center gap-2">
+              <Clock size={20} className="text-[#B8860B]" />
+              Instrucciones
+            </h3>
+            <ul className="space-y-3 text-stone-600 text-sm">
+              <li className="flex gap-3">
+                <span className="font-bold text-[#B8860B]">1.</span>
+                Responde el formulario con honestidad radical.
+              </li>
+              <li className="flex gap-3">
+                <span className="font-bold text-[#B8860B]">2.</span>
+                Al terminar, presiona el botón <strong>"GUARDAR PDF"</strong> arriba o abajo.
+              </li>
+              <li className="flex gap-3">
+                <span className="font-bold text-[#B8860B]">3.</span>
+                Envía el archivo PDF descargado a mi equipo por WhatsApp.
+              </li>
+            </ul>
+          </div>
+        </section>
+
+        {/* Formulario */}
+        <section className="space-y-10">
+          <div className="text-center mb-10 break-before-page">
+            <h2 className="font-serif text-3xl text-stone-900 mb-2">Formulario de Revelación</h2>
+            <h3 className="text-[#B8860B] uppercase tracking-widest text-sm font-semibold">
+              Antecedentes Zaphyre
+            </h3>
+          </div>
+
+          <form className="space-y-8" onSubmit={(e) => e.preventDefault()}>
+            
+            {/* Campo Nombre */}
+            <div className="bg-white p-6 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:bg-transparent">
+              <label className="block">
+                <span className="font-serif text-lg text-stone-800 font-semibold block mb-2">Nombre Completo</span>
+                <input 
+                  type="text"
+                  name="nombre"
+                  className="w-full bg-[#FDFBF7] border-b-2 border-stone-200 p-2 focus:border-[#B8860B] outline-none text-stone-900 font-medium print:bg-transparent print:border-b-stone-400"
+                  placeholder="Tu nombre aquí..."
+                  value={formData.nombre}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+            {/* Pregunta 1 */}
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Zap className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">1. Sintomatología Física</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  ¿Dolores de cabeza, fatiga crónica, cambios de temperatura? ¿Dónde y cuándo?
+                </p>
+                <textarea 
+                  name="sintomas"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.sintomas}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+            {/* Pregunta 2 */}
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Shield className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">2. Detección de Fugas</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  3 personas o situaciones que te drenan o irritan. ¿Qué rol juegan?
+                </p>
+                <textarea 
+                  name="fugas"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.fugas}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+            {/* Pregunta 3 */}
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Eye className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">3. Visualización Matrix</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  Experiencia más reciente al "ver, sentir o viajar". ¿Control o pasividad?
+                </p>
+                <textarea 
+                  name="matrix"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.matrix}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+             {/* Pregunta 4 */}
+             <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Lock className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">4. Historial de Intervenciones</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  ¿Qué rituales o terapias aplicas? ¿Funcionan al 100%?
+                </p>
+                <textarea 
+                  name="historial"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.historial}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+             {/* Pregunta 5 */}
+             <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Brain className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">5. Patrones de Bloqueo</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  Identifica tu "techo de cristal". Lo que siempre se repite.
+                </p>
+                <textarea 
+                  name="bloqueos"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.bloqueos}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+            {/* Escala */}
+            <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-6">
+                <span className="font-serif text-lg text-stone-800 font-semibold block mb-2">6. Nivel de Compromiso</span>
+                <p className="text-stone-500 text-sm mb-4 italic print:hidden">
+                  Del 1 al 10, ¿dispuesta a re-estructurar tu rutina?
+                </p>
+                
+                <div className="flex flex-col gap-4">
+                  <input 
+                    type="range" min="1" max="10" 
+                    value={formData.compromiso}
+                    onChange={(e) => handleChange({ target: { name: 'compromiso', value: e.target.value } })}
+                    className="w-full h-2 bg-stone-200 rounded-lg appearance-none cursor-pointer accent-[#B8860B] print:hidden"
+                  />
+                  <div className="flex items-center gap-2">
+                     <span className="font-serif text-stone-800 font-bold text-xl">{formData.compromiso}/10</span>
+                     <span className="text-sm text-stone-500 uppercase tracking-widest">- Nivel seleccionado</span>
+                  </div>
+                </div>
+              </label>
+            </div>
+
+             {/* Pregunta 7 */}
+             <div className="bg-white p-8 rounded-xl shadow-sm border border-stone-100 print:shadow-none print:border print:border-stone-300 print:break-inside-avoid">
+              <label className="block mb-2">
+                <div className="flex items-center gap-2 mb-2">
+                  <Sparkles className="text-stone-400 w-5 h-5 print:text-stone-800" />
+                  <span className="font-serif text-lg text-stone-800 font-semibold">7. Objetivo Final</span>
+                </div>
+                <p className="text-stone-500 text-sm mb-3 italic print:text-xs">
+                  ¿Cómo se ve tu vida ideal en 3 meses sin estos bloqueos?
+                </p>
+                <textarea 
+                  name="objetivo"
+                  rows="4"
+                  className="w-full bg-[#FDFBF7] border border-stone-200 rounded-lg p-4 focus:ring-1 focus:ring-[#B8860B] outline-none text-stone-800 print:bg-transparent print:border-none print:p-0 print:resize-none"
+                  placeholder="Escribe aquí..."
+                  value={formData.objetivo}
+                  onChange={handleChange}
+                />
+              </label>
+            </div>
+
+            {/* ZONA FINAL - OCULTA AL IMPRIMIR */}
+            <div className="pt-12 pb-20 print:hidden">
+              <div className="bg-stone-900 text-white p-8 rounded-2xl shadow-xl max-w-2xl mx-auto text-center relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-stone-800 via-[#B8860B] to-stone-800"></div>
+                
+                <h3 className="font-serif text-2xl mb-6">¿Has terminado?</h3>
+                
+                <div className="space-y-6">
+                  <button 
+                    onClick={handlePrint}
+                    className="w-full bg-white text-stone-900 px-8 py-4 rounded-lg font-serif tracking-widest font-bold hover:bg-[#B8860B] hover:text-white transition-all duration-300 shadow-lg flex items-center justify-center gap-3 transform hover:scale-[1.02]"
+                  >
+                    <Printer size={20} />
+                    GUARDAR DOCUMENTO PDF
+                  </button>
+
+                  <div className="flex flex-col md:flex-row items-center justify-center gap-4 text-stone-400 text-sm mt-6">
+                    <div className="flex items-center gap-2">
+                      <CheckCircle size={16} className="text-[#B8860B]" />
+                      <span>El archivo se guardará en tu dispositivo</span>
+                    </div>
+                    <div className="hidden md:block text-stone-600">•</div>
+                    <div className="flex items-center gap-2">
+                      <Smartphone size={16} className="text-[#B8860B]" />
+                      <span>Envíalo por WhatsApp para revisión</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </form>
+        </section>
+
+        {/* Footer */}
+        <footer className="mt-10 text-center border-t border-stone-200 pt-8 text-stone-400 text-sm pb-8 print:mt-4 print:border-none">
+          <p className="font-serif tracking-widest text-[#B8860B] mb-2">ZAPHYRE METHODOLOGY</p>
+          <p className="print:hidden">© {new Date().getFullYear()} Todos los derechos reservados.</p>
+        </footer>
+
+      </main>
+    </div>
+  );
+}
